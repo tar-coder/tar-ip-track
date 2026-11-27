@@ -10,7 +10,7 @@ Termux နှင့် Termux:API တို့ကို အသုံးပြု
 
 ```bash
 pkg install termux-api python git -y
-git clone https://github.com/tar-coder/tar-track.py
+git clone https://github.com/tar-coder/tar-ip-track.git
 cd tar-ip-track
 python track.py
 ```
