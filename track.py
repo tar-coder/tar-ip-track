@@ -1,34 +1,43 @@
-
-import urllib.request
+import os
 import json
+import subprocess
+import time
 
-print("==========================================")
-print("   TAR-CODER IP တည်နေရာ စစ်ဆေးရေး Tool   ")
-print("==========================================")
+def get_real_location():
+    print("\n========================================")
+    print("   🛰️ REAL-TIME GPS TRACKER STARTING   ")
+    print("========================================")
+    print("[*] Satellites များနှင့် ချိတ်ဆက်နေသည်... (ဖုန်း GPS ဖွင့်ထားပါ)\n")
+    time.sleep(2)
 
-ip = input("\nစစ်ဆေးလိုသော IP လိပ်စာ ရိုက်ထည့်ပါ (ကိုယ့် IP စစ်ချင်ရင် Enter နှိပ်ပါ): ").strip()
+    try:
+        # Termux:API မှတစ်ဆင့် ဖုန်း၏ GPS အချက်အလက်ကို JSON ပုံစံဖြင့် လှမ်းယူခြင်း
+        result = subprocess.check_output(["termux-location"], text=True)
+        data = json.loads(result)
+        
+        # လတ္တီတွဒ် နှင့် လောင်ဂျီတွဒ် ဂဏန်းများကို ထုတ်ယူခြင်း
+        lat = data.get("latitude")
+        lon = data.get("longitude")
+        provider = data.get("provider")
+        
+        if lat and lon:
+            print("✨ [TARGET LOCATED SUCCESSFULLY]")
+            print(f"🔹 GPS Provider: {provider.upper()}")
+            print(f"🔹 Latitude (လတ္တီတွဒ်): {lat}")
+            print(f"🔹 Longitude (လောင်ဂျီတွဒ်): {lon}")
+            
+            # Google Maps သို့ တိုက်ရိုက်ကြည့်ရှုနိုင်မည့် လင့်ခ်ဖန်တီးခြင်း
+            maps_url = f"https://google.com{lat},{lon}"
+            
+            print("\n========================================")
+            print("📍 MAPS LINKS (မင်းရဲ့နေရာအစစ်အမှန် လင့်ခ်) :")
+            print(maps_url)
+            print("========================================")
+        else:
+            print("❌ [ERROR] GPS အချက်အလက် ရှာမတွေ့ပါ။")
+            
+    except Exception as e:
+        print("❌ [FAILED] ဖုန်းထဲတွင် Termux:API App သွင်းမထားခြင်း သို့မဟုတ် Permission ပိတ်ထားခြင်းကြောင့် ဖြစ်နိုင်ပါသည်။")
 
-try:
-    # ကိုယ့် IP စစ်ချင်ရင် အမြန်ဆုံး Server ကနေ IP အရင်ယူမယ်
-    if not ip:
-        ip = urllib.request.urlopen("http://ipify.org", timeout=10).read().decode().strip()
-
-    # HTTP Server သုံးထားလို့ SSL Timeout မဖြစ်ဘဲ ပိုမြန်ပါတယ်
-    url = f"http://ip-api.com{ip}"
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    response = urllib.request.urlopen(req, timeout=15)
-    data = json.loads(response.read().decode())
-
-    if data.get("status") == "success":
-        print("\n[+] အချက်အလက်များ ရှာဖွေတွေ့ရှိပါသည် -")
-        print(f"• IP လိပ်စာ    : {data.get('query')}")
-        print(f"• နိုင်ငံ        : {data.get('country')} ({data.get('countryCode')})")
-        print(f"• မြို့ / ဒေသ   : {data.get('city')} ({data.get('regionName')})")
-        print(f"• အင်တာနက်လိုင်း : {data.get('isp')}")
-        print(f"• လတ္တီတွဒ်/လောင်ဂျီတွဒ် : {data.get('lat')}, {data.get('lon']}")
-        print(f"• Google Maps : https://google.com{data.get('lat')},{data.get('lon']}")
-    else:
-        print(f"\n[!] အမှားအယွင်း: {data.get('message', 'IP လိပ်စာ မှားယွင်းနေပါသည်။')}")
-
-except Exception as e:
-    print(f"\n[!] ချိတ်ဆက်မှု အဆင်မပြေပါ: {e}")
+if __name__ == "__main__":
+    get_real_location()
