@@ -1,11 +1,16 @@
-# Tar IP Tracker 📍
+# Tar Real-Time GPS Tracker 📍
 
-မည်သည့် IP လိပ်စာ၏ တည်နေရာ၊ အင်တာနက်လိုင်း (ISP) နှင့် Google Maps လင့်ခ်တို့ကို မြန်မာဘာသာဖြင့် အလွယ်တကူ စစ်ဆေးနိုင်သော Python Tool ဖြစ်ပါသည်။
+Termux နှင့် Termux:API တို့ကို အသုံးပြု၍ ဖုန်း၏ GPS Satellite မှတစ်ဆင့် တည်နေရာ (Latitude, Longitude) နှင့် Google Maps လင့်ခ်တို့ကို မြန်မာဘာသာဖြင့် တိကျစွာ ရှာဖွေပေးသော Python Tool ဖြစ်ပါသည်။
+
+### လိုအပ်ချက်များ (Requirements)
+- ဖုန်းထဲတွင် **Termux** နှင့် **Termux:API** App နှစ်ခုလုံး သွင်းထားရပါမည်။
+- ဖုန်း၏ **Location (GPS)** ကို ဖွင့်ထားရပါမည်။
 
 ### Termux တွင် ထည့်သွင်းအသုံးပြုနည်း
 
 ```bash
-git clone https://github.com/tar-coder/tar-ip-track
+pkg install termux-api python git -y
+git clone https://github.com
 cd tar-ip-track
 python track.py
 ```
