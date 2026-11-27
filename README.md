@@ -5,7 +5,7 @@
 ### Termux တွင် ထည့်သွင်းအသုံးပြုနည်း
 
 ```bash
-git clone https://github.com
+git clone https://github.com/tar-coder/tar-ip-track
 cd tar-ip-track
 python track.py
 ```
