@@ -27,4 +27,5 @@ try:
         print(f"\n[!] အမှားအယွင်း: {data.get('message', 'IP လိပ်စာ မှားယွင်းနေပါသည်။')}")
 
 except Exception as e:
-    print(f"\n[!] ချိတ်ဆက်မှု အဆင်မပြေပါ: {eimport
+    
+    print(f"\n[!] ချိတ်ဆက်မှု အဆင်မပြေပါ: {e}")
